@@ -12,3 +12,4 @@ RELEASE_GUIDE.md
 
 # Local test footage for `npm run verify`.
 samples/
+STANDARD.md
