@@ -1,16 +1,23 @@
 # Video Trim & Crop
 
-A self-contained Windows desktop app for trimming and cropping a single video
-file. Drop a video in, drag a crop rectangle, set in/out points, hit Process.
-
-Design rationale lives in [CLAUDE.md](CLAUDE.md); the UI is specified in
-[UI.md](UI.md).
-
----
-
-# Using it
-
 <img width="1346" height="853" alt="Screenshot 2026-09-02 100030" src="https://github.com/user-attachments/assets/1fb16f2d-9bda-4f2a-9630-b0849d848ae9" />
+
+A self-contained Windows desktop app for trimming and cropping a single video. Drop a video in, drag a crop rectangle, set the in and out points, and hit **Process**.
+
+- **Crop at full quality.** The crop rectangle *is* the output resolution, 1:1, and nothing is scaled. Aspect modes help you frame it.
+- **Trim on a filmstrip.** Drag across it to select a span, fine-tune with handles, or step frame by frame from the keyboard.
+- **Phone footage handled.** HLG HDR is tone-mapped to look right everywhere, and wrongly oriented clips can be rotated.
+- **Never overwrites.** Output goes next to the source as `<name>_trimmed.mp4` (H.264/AAC), numbered if that name is taken.
+- **Portable.** FFmpeg is bundled. There is no install, no admin rights and no registry entries.
+- **One-click updates** from the About box.
+
+## Usage
+
+### Install
+
+Download `VideoTrimCrop-X.Y.Z-x64.zip` from the [latest release](../../releases/latest), unzip it anywhere and double-click **`Video Trim & Crop.exe`**. There is no installer, and you don't need admin rights. Windows x64 only.
+
+### Using it
 
 <img width="1346" height="853" alt="Screenshot 2026-09-02 095858" src="https://github.com/user-attachments/assets/b5e3ebc4-df5b-477a-bd7b-53899285fe68" />
 
@@ -70,9 +77,9 @@ overwrites: a second render becomes `_trimmed_1`, `_trimmed_2`, and so on.
   replaces itself and starts again — no reinstalling, no manual unzipping.
   Nothing checks on launch and nothing nags; it only happens when you ask.
 
----
+## For Developers
 
-# For Developers
+Design rationale lives in [CLAUDE.md](CLAUDE.md). The UI is specified in [UI.md](UI.md).
 
 ```bash
 npm install
@@ -181,9 +188,7 @@ inside it — files inside an asar archive cannot be executed, which is a failur
 that only appears after packaging. Both packaged forms are tested by launching
 the built exe and rendering a real clip.
 
----
-
-## Layout
+### Layout
 
 ```
 src/
@@ -211,9 +216,7 @@ build/         icon.png, icon.ico
 The renderer has no `fs`, no `child_process` and no FFmpeg; everything from disk
 goes through IPC. `contextIsolation` is on, `nodeIntegration` off.
 
----
-
-## Licensing
+### Licensing
 
 This project's source is **MIT** (`LICENSE`).
 
